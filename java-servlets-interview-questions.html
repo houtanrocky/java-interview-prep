@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 Java Servlets and Web Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Review the servlet lifecycle, request filters, HTTP sessions, JSP rendering and browser interactions.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-servlets-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="20 Java Servlets and Web Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Review the servlet lifecycle, request filters, HTTP sessions, JSP rendering and browser interactions.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-servlets-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"20 Java Servlets and Web Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-servlets-interview-questions.html","description":"Review the servlet lifecycle, request filters, HTTP sessions, JSP rendering and browser interactions.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java Servlets and Web"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>20 Java Servlets and Web Interview Questions and Answers</h1><p>Review the servlet lifecycle, request filters, HTTP sessions, JSP rendering and browser interactions.</p><a class="primary" href="./?topic=Web%20%26%20servlets">Practice Java Servlets and Web →</a>
+<article class="card" id="question-1">
+<h2>1. Which servlet method should display a read-only product list for a GET request?</h2>
+
+<details><summary>Show answer</summary><strong>doGet</strong><p>The HTTP servlet dispatches GET to doGet. Reading a catalog should leave application state unchanged.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. Which HTML combination preserves formatting and marks up a Java example as code?</h2>
+
+<details><summary>Show answer</summary><strong>&lt;pre&gt;&lt;code&gt;</strong><p>pre preserves whitespace and code gives semantic meaning. Escape angle brackets in the sample itself.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Where can AddBookServlet read its own maxBooks initialization parameter once?</h2>
+
+<details><summary>Show answer</summary><strong>ServletConfig during init()</strong><p>ServletConfig holds per-servlet settings. ServletContext provides shared application configuration.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. Which selector targets every element with class course in an external style sheet?</h2>
+
+<details><summary>Show answer</summary><strong>.course</strong><p>A dot selects a class. A hash targets an ID and a bare name matches an element type.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. What must an authentication filter do after redirecting a rejected request?</h2>
+
+<details><summary>Show answer</summary><strong>Return without invoking the remaining chain</strong><p>Calling the chain continues downstream execution even if a redirect has already been sent.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which object provides a filter's own initialization parameters?</h2>
+
+<details><summary>Show answer</summary><strong>FilterConfig</strong><p>The container passes FilterConfig to the filter's init method. This differs from servlet-level configuration.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. Which scope keeps a user's profile available across requests from the same session?</h2>
+
+<details><summary>Show answer</summary><strong>HttpSession</strong><p>The session groups requests from one client. An instance field can accidentally mix data across concurrent users.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. A servlet sets an order request attribute. Which action keeps it available in the JSP?</h2>
+
+<details><summary>Show answer</summary><strong>Forward using RequestDispatcher</strong><p>A forward uses the same request. A redirect asks the client to make a new request with a separate attribute map.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. Which JSP form reads the order's total using Expression Language?</h2>
+
+<details><summary>Show answer</summary><strong>${order.total}</strong><p>EL resolves the scoped order object and accesses its total property, typically via getTotal().</p></details></article>
+<article class="card" id="question-10">
+<h2>10. What does col-12 col-md-6 do in a Bootstrap grid?</h2>
+
+<details><summary>Show answer</summary><strong>Full width below md and half width from md upward</strong><p>Bootstrap uses twelve grid units. The md rule overrides the base width at the medium breakpoint and above.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. Where should the server obtain the owner when adding a watchlist entry?</h2>
+
+<details><summary>Show answer</summary><strong>The authenticated session</strong><p>The session identifies the signed-in user. Use that identity when querying and updating the user's watchlist.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. Which browser method attaches a click handler without immediately calling it?</h2>
+
+<details><summary>Show answer</summary><strong>button.addEventListener('click', save)</strong><p>Pass a callback reference. Parentheses invoke the function during registration.</p></details></article>
+<article class="card" id="question-13">
+<h2>13. What does Jackson deserialization do in the blog API?</h2>
+
+<details><summary>Show answer</summary><strong>Converts incoming JSON into a Java object</strong><p>Deserialization reads a representation into a type such as PostDto. Serialization writes the outgoing representation.</p></details></article>
+<article class="card" id="question-14">
+<h2>14. How should a Fetch client detect a 404 response before rendering a post?</h2>
+
+<details><summary>Show answer</summary><strong>Check response.ok or response.status</strong><p>HTTP errors generally resolve with a Response. Network failures can reject the promise.</p></details></article>
+<article class="card" id="question-15">
+<h2>15. What is a suitable place to initialize shared repositories at web application startup?</h2>
+
+<details><summary>Show answer</summary><strong>ServletContextListener.contextInitialized</strong><p>A context listener runs at application startup. Stateless shared dependencies can be stored in ServletContext and cleaned up at destruction.</p></details></article>
+<article class="card" id="question-16">
+<h2>16. Why can two requests lose a session visit increment?</h2>
+
+<details><summary>Show answer</summary><strong>Reading, incrementing and storing are a compound operation</strong><p>Concurrent requests may read the same old value. Coordinate the increment using a shared lock or a correctly initialized atomic counter.</p></details></article>
+<article class="card" id="question-17">
+<h2>17. Within the same CSS cascade layer and importance, which matching selector wins by specificity?</h2>
+
+<details><summary>Show answer</summary><strong>#profile</strong><p>An ID outweighs class and type selectors in the specificity comparison. Source order breaks a tie after specificity.</p></details></article>
+<article class="card" id="question-18">
+<h2>18. A browser sends a session identifier cookie on later requests. Where should the application's HttpSession attributes be read?</h2>
+
+<details><summary>Show answer</summary><strong>From the session resolved by the servlet container</strong><p>The identifier lets the container find the session. In a typical servlet application its attributes are stored server-side.</p></details></article>
+<article class="card" id="question-19">
+<h2>19. When should an encoding filter set the request character encoding for form data?</h2>
+
+<details><summary>Show answer</summary><strong>Before any downstream component reads form parameters</strong><p>Reading parameters can trigger body parsing. Setting the encoding afterward may be too late to decode non-ASCII text correctly.</p></details></article>
+<article class="card" id="question-20">
+<h2>20. Which DOM operation places a movie title in an existing element as plain text?</h2>
+
+<details><summary>Show answer</summary><strong>node.textContent = title</strong><p>textContent replaces the contents with text. The browser does not parse the title as markup.</p></details></article><a class="primary" href="./?topic=Web%20%26%20servlets">Practice Java Servlets and Web →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

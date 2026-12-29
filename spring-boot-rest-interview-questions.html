@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Spring Boot and REST Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Test your knowledge of Spring MVC, dependency injection, Spring Data JPA, DTO validation and REST responses.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/spring-boot-rest-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="15 Spring Boot and REST Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Test your knowledge of Spring MVC, dependency injection, Spring Data JPA, DTO validation and REST responses.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/spring-boot-rest-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"15 Spring Boot and REST Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/spring-boot-rest-interview-questions.html","description":"Test your knowledge of Spring MVC, dependency injection, Spring Data JPA, DTO validation and REST responses.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Spring Boot and REST"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>15 Spring Boot and REST Interview Questions and Answers</h1><p>Test your knowledge of Spring MVC, dependency injection, Spring Data JPA, DTO validation and REST responses.</p><a class="primary" href="./?topic=Spring%20%26%20REST">Practice Spring Boot and REST →</a>
+<article class="card" id="question-1">
+<h2>1. In Spring XML, which constructor argument injects an existing bean named bookRepository?</h2>
+
+<details><summary>Show answer</summary><strong>&lt;constructor-arg ref=&quot;bookRepository&quot;/&gt;</strong><p>ref resolves another bean in the container. value supplies a literal for conversion.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. What does ModelAndView carry in the library controller?</h2>
+
+<details><summary>Show answer</summary><strong>A view and the model data it renders</strong><p>The controller chooses the view and supplies model attributes such as books and author names.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Why redirect after a successful add-book POST?</h2>
+
+<details><summary>Show answer</summary><strong>Refreshing the resulting page repeats a GET</strong><p>Post/Redirect/Get leaves the browser on a retrieval URL. A separate safeguard is needed for simultaneous duplicate submissions.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. Which JSTL tag iterates through books in a JSP?</h2>
+
+<details><summary>Show answer</summary><strong>&lt;c:forEach&gt;</strong><p>forEach binds each item to a loop variable so EL can access its properties.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. A resolver uses prefix /WEB-INF/views/ and suffix .jsp. What view name resolves to /WEB-INF/views/sessions.jsp?</h2>
+
+<details><summary>Show answer</summary><strong>sessions</strong><p>The resolver combines the configured prefix, logical name and suffix. Supplying the extension twice creates an incorrect path.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which annotation registers the object returned from a Java configuration method as a Spring bean?</h2>
+
+<details><summary>Show answer</summary><strong>@Bean</strong><p>A Bean method in a configuration class supplies an object to the container for dependency injection.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. How can the status endpoint explicitly return HTTP 200 and a text body?</h2>
+
+<details><summary>Show answer</summary><strong>ResponseEntity.ok(&quot;OK&quot;)</strong><p>ResponseEntity specifies a response status, headers and body. Spring writes the body directly.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. Which annotation marks the employee application's Spring Boot entry configuration?</h2>
+
+<details><summary>Show answer</summary><strong>@SpringBootApplication</strong><p>It combines Boot configuration, auto-configuration and component scanning. The main method launches SpringApplication.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. Which Spring Data method derives a query for the department property?</h2>
+
+<details><summary>Show answer</summary><strong>findByDepartment(String department)</strong><p>Spring Data parses the property after By. A custom JPQL query can instead be declared with @Query and parameters.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. Which value passes @NotEmpty on a String but fails @NotBlank?</h2>
+
+<details><summary>Show answer</summary><strong>A single space</strong><p>NotEmpty checks that the value exists and has positive length. NotBlank additionally requires a non-whitespace character.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. What triggers Bean Validation for an incoming JSON EmployeeDto in a typical MVC handler with validation configured?</h2>
+
+<details><summary>Show answer</summary><strong>@Valid @RequestBody EmployeeDto dto</strong><p>RequestBody binds JSON and Valid requests validation of the DTO constraints before normal handler execution.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. Why map Employee entities to DTOs before returning JSON?</h2>
+
+<details><summary>Show answer</summary><strong>Control the API fields independently of persistence mappings</strong><p>The DTO is the public shape. Service mapping can omit internal properties and avoid exposing persistence relationships.</p></details></article>
+<article class="card" id="question-13">
+<h2>13. Which status best describes a lookup by ID when the employee does not exist?</h2>
+
+<details><summary>Show answer</summary><strong>404 Not Found</strong><p>A missing resource is an expected lookup outcome. Map it explicitly to 404 so clients can distinguish it from server failures.</p></details></article>
+<article class="card" id="question-14">
+<h2>14. Why accept a SubjectRepository interface in the service constructor?</h2>
+
+<details><summary>Show answer</summary><strong>Tests can supply a fake repository without starting Spring</strong><p>Constructor injection makes required dependencies explicit. An interface lets the caller supply a test double or a production repository.</p></details></article>
+<article class="card" id="question-15">
+<h2>15. What should a test expect after restarting the app with an ordinary in-memory H2 database and no seed script?</h2>
+
+<details><summary>Show answer</summary><strong>Rows from the previous process are gone</strong><p>An in-memory database lives within the process. A persistent database configuration is needed for data to survive process termination.</p></details></article><a class="primary" href="./?topic=Spring%20%26%20REST">Practice Spring Boot and REST →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a></div></main></body></html>

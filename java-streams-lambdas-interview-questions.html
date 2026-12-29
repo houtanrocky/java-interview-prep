@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>9 Java Streams and Lambdas Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Practice predicates, functional interfaces, mapping, filtering and collecting data with the Java Stream API.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-streams-lambdas-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="9 Java Streams and Lambdas Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Practice predicates, functional interfaces, mapping, filtering and collecting data with the Java Stream API.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-streams-lambdas-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"9 Java Streams and Lambdas Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-streams-lambdas-interview-questions.html","description":"Practice predicates, functional interfaces, mapping, filtering and collecting data with the Java Stream API.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java Streams and Lambdas"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>9 Java Streams and Lambdas Interview Questions and Answers</h1><p>Practice predicates, functional interfaces, mapping, filtering and collecting data with the Java Stream API.</p><a class="primary" href="./?topic=Streams%20%26%20lambdas">Practice Java Streams and Lambdas →</a>
+<article class="card" id="question-1">
+<h2>1. Which stream operation keeps only books matching a predicate?</h2>
+
+<details><summary>Show answer</summary><strong>filter</strong><p>filter keeps elements for which the predicate returns true. map transforms each element.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. What happens when the store has no in-stock books?</h2>
+<pre><code>books.stream().filter(Book::inStock)
+    .mapToDouble(Book::price)
+    .average().orElse(0.0);</code></pre>
+<details><summary>Show answer</summary><strong>Returns 0.0</strong><p>average on an empty DoubleStream returns an empty OptionalDouble. orElse supplies the fallback.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. What happens when cheap.test(book) is false here?</h2>
+<pre><code>cheap.and(available).test(book);</code></pre>
+<details><summary>Show answer</summary><strong>available is skipped and the result is false</strong><p>Predicate.and short-circuits like &amp;&amp;. The second test is needed only if the first succeeds.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. Which interface can be a lambda target?</h2>
+
+<details><summary>Show answer</summary><strong>One abstract method plus two default methods</strong><p>A functional interface has one abstract contract. Default methods already have implementations.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. Which type maps an Employee into a String name?</h2>
+
+<details><summary>Show answer</summary><strong>Function&lt;Employee, String&gt;</strong><p>Function takes an input and returns a result. A Consumer returns nothing and a Supplier takes no input.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which collector groups reservations into lists by status?</h2>
+
+<details><summary>Show answer</summary><strong>Collectors.groupingBy(Reservation::status)</strong><p>The classifier supplies each map key and the default downstream collector builds a list per group.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. What happens on the second terminal operation?</h2>
+<pre><code>Stream&lt;Book&gt; s = books.stream();
+s.count();
+s.count();</code></pre>
+<details><summary>Show answer</summary><strong>IllegalStateException</strong><p>A stream is single use. Create a fresh stream from the collection for another traversal.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. What does this stream print?</h2>
+<pre><code>System.out.println(Stream.of(2, 3, 4)
+    .filter(n -&gt; n &gt; 2)
+    .map(n -&gt; n * 2).toList());</code></pre>
+<details><summary>Show answer</summary><strong>[6, 8]</strong><p>Filtering discards 2 before mapping. Multiplication preserves encounter order and toList triggers traversal on Java 16 or newer.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. Which functional interface takes an Employee and prints a report without returning a value?</h2>
+
+<details><summary>Show answer</summary><strong>Consumer&lt;Employee&gt;</strong><p>Consumer.accept performs an action on its argument. A Supplier instead provides a value without an argument.</p></details></article><a class="primary" href="./?topic=Streams%20%26%20lambdas">Practice Java Streams and Lambdas →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

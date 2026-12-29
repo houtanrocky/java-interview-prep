@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Java Design Patterns Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Compare Strategy, Proxy, Adapter, Command and State, then practice choosing where business rules belong.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-design-patterns-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="15 Java Design Patterns Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Compare Strategy, Proxy, Adapter, Command and State, then practice choosing where business rules belong.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-design-patterns-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"15 Java Design Patterns Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-design-patterns-interview-questions.html","description":"Compare Strategy, Proxy, Adapter, Command and State, then practice choosing where business rules belong.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java Design Patterns"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>15 Java Design Patterns Interview Questions and Answers</h1><p>Compare Strategy, Proxy, Adapter, Command and State, then practice choosing where business rules belong.</p><a class="primary" href="./?topic=Application%20design">Practice Java Design Patterns →</a>
+<article class="card" id="question-1">
+<h2>1. Which layer should translate a missing book into a business exception for borrowing?</h2>
+
+<details><summary>Show answer</summary><strong>Service</strong><p>The repository reports absence. The service decides whether a particular use case permits it.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. What does git add Book.java do?</h2>
+
+<details><summary>Show answer</summary><strong>Stages the current file content for the next commit</strong><p>The index records a snapshot. Later edits need to be staged again to join the same commit.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Where should the capacity check run so console and future web callers share the rule?</h2>
+
+<details><summary>Show answer</summary><strong>Reservation service</strong><p>A service coordinates business rules before persistence. Concurrent reservations also need an atomic database operation or locking.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. Which method can read products from a List of any Product subtype without losing type safety?</h2>
+
+<details><summary>Show answer</summary><strong>void report(List&lt;? extends Product&gt; items)</strong><p>Generic lists are invariant. An upper bound lets the method read Product values while preventing insertion of arbitrary products.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. Which pattern lets a caller assemble a Book through named steps before construction?</h2>
+
+<details><summary>Show answer</summary><strong>Builder</strong><p>A builder collects arguments and can validate the complete combination in build().</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which pattern delegates repository creation to a method that subclasses can override?</h2>
+
+<details><summary>Show answer</summary><strong>Factory Method</strong><p>A creator defines a creation hook. Subclasses choose the concrete repository returned to the caller.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. A wrapper logs findById calls and delegates using the same MovieRepository interface. Which pattern fits?</h2>
+
+<details><summary>Show answer</summary><strong>Proxy</strong><p>A proxy stands in for another object with the same contract. An adapter translates between different contracts.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. Which pattern translates an old getMovie call into the new findById contract?</h2>
+
+<details><summary>Show answer</summary><strong>Adapter</strong><p>An adapter implements the expected interface and converts requests into calls understood by the legacy service.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. Which pattern passes a purchase through linked validators that can stop on failure?</h2>
+
+<details><summary>Show answer</summary><strong>Chain of Responsibility</strong><p>Each handler checks one rule and can reject the request or forward it to its successor.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. How can the platform switch between newest and most-viewed recommendations at runtime?</h2>
+
+<details><summary>Show answer</summary><strong>Inject interchangeable Strategy implementations</strong><p>Strategy moves each algorithm behind the same contract. Adding a ranking then leaves the caller unchanged.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. What must an undoable rename Command retain besides its target and requested title?</h2>
+
+<details><summary>Show answer</summary><strong>The previous title</strong><p>The command captures the old value before execution so undo can restore it. The invoker only manages command history.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. Which pattern puts allowed transitions into Draft, Review and Archived objects?</h2>
+
+<details><summary>Show answer</summary><strong>State</strong><p>The content delegates to its current state. Archived can reject every transition without a central conditional.</p></details></article>
+<article class="card" id="question-13">
+<h2>13. If InvalidDataException extends Exception directly, what must a method throwing it normally do?</h2>
+
+<details><summary>Show answer</summary><strong>Catch it or declare it with throws</strong><p>It is a checked exception. A RuntimeException subtype would have no compile-time catch-or-declare requirement.</p></details></article>
+<article class="card" id="question-14">
+<h2>14. Which translation preserves the original database failure for debugging?</h2>
+
+<details><summary>Show answer</summary><strong>throw new RepositoryException(&quot;Save failed&quot;, ex);</strong><p>Passing the original exception as the cause retains its type and stack trace. A message alone loses that context.</p></details></article>
+<article class="card" id="question-15">
+<h2>15. Which property distinguishes a Singleton persistence factory provider?</h2>
+
+<details><summary>Show answer</summary><strong>All callers obtain the same instance within its defined scope</strong><p>A Singleton controls instance creation. A static holder can initialize one factory per class loader while individual operations still get separate entity managers.</p></details></article><a class="primary" href="./?topic=Application%20design">Practice Java Design Patterns →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

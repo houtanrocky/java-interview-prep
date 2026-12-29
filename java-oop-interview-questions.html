@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Java OOP Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Explain encapsulation, interfaces, inheritance, method overloading and runtime dispatch using Java examples.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-oop-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="11 Java OOP Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Explain encapsulation, interfaces, inheritance, method overloading and runtime dispatch using Java examples.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-oop-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"11 Java OOP Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-oop-interview-questions.html","description":"Explain encapsulation, interfaces, inheritance, method overloading and runtime dispatch using Java examples.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java OOP"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>11 Java OOP Interview Questions and Answers</h1><p>Explain encapsulation, interfaces, inheritance, method overloading and runtime dispatch using Java examples.</p><a class="primary" href="./?topic=Object-oriented%20Java">Practice Java OOP →</a>
+<article class="card" id="question-1">
+<h2>1. Where should studentCount live if each Course tracks its own enrollment?</h2>
+
+<details><summary>Show answer</summary><strong>An instance field of Course</strong><p>Each course needs independent state that survives method calls. A static field would be shared.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. Which design best protects the 100-student capacity rule?</h2>
+
+<details><summary>Show answer</summary><strong>Check capacity inside Course.enrollStudent</strong><p>Encapsulation keeps the invariant next to the state. Every caller goes through the same admission check.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Which instance method runs for this fleet entry if Truck overrides displayInfo()?</h2>
+<pre><code>Vehicle v = new Truck();
+v.displayInfo();</code></pre>
+<details><summary>Show answer</summary><strong>Truck.displayInfo</strong><p>Dynamic dispatch selects the override on the runtime object. The declared type controls which methods are accessible at compile time.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. What forces each concrete vehicle subtype to supply its own maintenance calculation if none is inherited?</h2>
+
+<details><summary>Show answer</summary><strong>An abstract instance method</strong><p>A concrete class must implement inherited abstract methods. A final method would prevent overriding.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. Why give the ranking function a Rankable parameter instead of Club?</h2>
+
+<details><summary>Show answer</summary><strong>It can accept any implementation of the ranking contract</strong><p>An interface lets unrelated types supply points and goal difference without coupling the algorithm to their storage.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which comparator ranks higher points first and then higher goal difference first?</h2>
+
+<details><summary>Show answer</summary><strong>Comparator.comparingInt(Club::points).thenComparingInt(Club::diff).reversed()</strong><p>Reversing the entire ascending comparator reverses both comparison levels while retaining points as the primary key.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. A match must display the original scores after later games. What should Match store?</h2>
+
+<details><summary>Show answer</summary><strong>The scores at the time of the match</strong><p>A snapshot of each score preserves history. Current totals combine several matches.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. How can a repository reject saving a Movie into a Customer store at compile time?</h2>
+
+<details><summary>Show answer</summary><strong>Use Repository&lt;Customer&gt; with save(T value)</strong><p>A generic parameter binds save to the configured type. A cast moves the error to runtime.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. What makes an enum useful for an event status?</h2>
+
+<details><summary>Show answer</summary><strong>It restricts values to named constants</strong><p>An enum models a closed set like ACTIVE and CANCELLED. Validate external strings when mapping them.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. Which line is printed when these overloads are called?</h2>
+<pre><code>static void show(Vehicle v) { System.out.println(&quot;vehicle&quot;); }
+static void show(Truck t) { System.out.println(&quot;truck&quot;); }
+// Inside main:
+Vehicle v = new Truck();
+show(v);</code></pre>
+<details><summary>Show answer</summary><strong>vehicle</strong><p>Overload resolution uses the declared argument type Vehicle. Overriding instead dispatches on the runtime type of the receiver.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. After removing a club from the middle of a packed array, what preserves its order and logical size?</h2>
+
+<details><summary>Show answer</summary><strong>Shift later entries left, clear the last used slot and decrement clubCount</strong><p>The next traversal expects all entries below clubCount to be valid. Moving the suffix left preserves ranking order.</p></details></article><a class="primary" href="./?topic=Object-oriented%20Java">Practice Java OOP →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

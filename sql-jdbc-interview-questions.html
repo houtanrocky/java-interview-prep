@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 SQL and JDBC Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Review PostgreSQL joins, grouping, null handling, parameter binding, resource cleanup and JDBC transactions.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/sql-jdbc-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="14 SQL and JDBC Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Review PostgreSQL joins, grouping, null handling, parameter binding, resource cleanup and JDBC transactions.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/sql-jdbc-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"14 SQL and JDBC Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/sql-jdbc-interview-questions.html","description":"Review PostgreSQL joins, grouping, null handling, parameter binding, resource cleanup and JDBC transactions.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"SQL and JDBC"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>14 SQL and JDBC Interview Questions and Answers</h1><p>Review PostgreSQL joins, grouping, null handling, parameter binding, resource cleanup and JDBC transactions.</p><a class="primary" href="./?topic=SQL%20%26%20JDBC">Practice SQL and JDBC →</a>
+<article class="card" id="question-1">
+<h2>1. Which SQL expression displays a fallback for a null last name?</h2>
+
+<details><summary>Show answer</summary><strong>COALESCE(last_name, 'Unknown')</strong><p>COALESCE returns the first non-null argument. NULLIF produces a null when its arguments are equal.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. Which predicate finds names containing Eng anywhere, ignoring case in PostgreSQL?</h2>
+
+<details><summary>Show answer</summary><strong>dept_name ILIKE '%Eng%'</strong><p>Percent matches any number of characters. ILIKE makes the comparison case insensitive.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Which PostgreSQL expression extracts the first three characters of a name?</h2>
+
+<details><summary>Show answer</summary><strong>LEFT(first_name, 3)</strong><p>LEFT takes a prefix. LENGTH returns a count and TRIM strips boundary characters.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. What does CURRENT_TIMESTAMP AT TIME ZONE 'Europe/London' return in PostgreSQL?</h2>
+
+<details><summary>Show answer</summary><strong>London wall time without a time zone</strong><p>The input is a timestamp with time zone. The conversion presents the instant as a local timestamp in London.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. Which clause filters departments by their employee count after grouping?</h2>
+
+<details><summary>Show answer</summary><strong>HAVING COUNT(*) &gt; 5</strong><p>WHERE filters individual rows before grouping. HAVING evaluates a condition on each resulting group.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which count returns zero for a department with no matches in a LEFT JOIN to employees e?</h2>
+
+<details><summary>Show answer</summary><strong>COUNT(e.id) with non-null employee IDs</strong><p>The outer join preserves a row containing null employee columns. COUNT(expression) ignores those nulls.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. An employee has three salary history rows. How many rows does an inner join on employee ID return for that employee?</h2>
+
+<details><summary>Show answer</summary><strong>3</strong><p>Each matching pair becomes a row. To select a current salary, add a condition on the effective dates.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. What ensures every student has an email and no two students share it?</h2>
+
+<details><summary>Show answer</summary><strong>NOT NULL and UNIQUE</strong><p>A unique constraint alone normally allows multiple nulls in PostgreSQL. Requiring a value closes that gap.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. What must happen before reading the first row of a JDBC ResultSet?</h2>
+
+<details><summary>Show answer</summary><strong>Call next() and check for true</strong><p>The cursor begins before the first row. next returns false if there are no results.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. Which call returns the affected row count for a JDBC product update?</h2>
+
+<details><summary>Show answer</summary><strong>PreparedStatement.executeUpdate()</strong><p>executeUpdate returns an int count for DML. A count of zero can mean the requested product was missing.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. How do you bind the first placeholder for a book ID in a PreparedStatement?</h2>
+
+<details><summary>Show answer</summary><strong>ps.setLong(1, id)</strong><p>JDBC parameters are numbered from one. Bind the value before executing the statement.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. How should a JDBC service cancel an event and its reservations atomically?</h2>
+
+<details><summary>Show answer</summary><strong>Share one connection, disable auto-commit and commit or roll back both updates</strong><p>The service owns the transaction boundary. If the second update fails, rollback must also undo the first.</p></details></article>
+<article class="card" id="question-13">
+<h2>13. In what order are these JDBC resources automatically closed?</h2>
+<pre><code>try (Connection c = source.getConnection();
+     PreparedStatement ps = c.prepareStatement(sql);
+     ResultSet rs = ps.executeQuery()) {
+    readProducts(rs);
+}</code></pre>
+<details><summary>Show answer</summary><strong>ResultSet, statement, connection</strong><p>Try-with-resources closes successfully initialized resources in reverse order, even when processing fails.</p></details></article>
+<article class="card" id="question-14">
+<h2>14. What does this expression measure for a department with non-null salary data?</h2>
+<pre><code>SELECT MAX(salary) - MIN(salary) FROM salaries;</code></pre>
+<details><summary>Show answer</summary><strong>The gap between highest and lowest salary</strong><p>MAX and MIN each summarize the group. Their difference measures the range and is zero if all salaries are equal.</p></details></article><a class="primary" href="./?topic=SQL%20%26%20JDBC">Practice SQL and JDBC →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

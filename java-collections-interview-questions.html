@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 Java Collections Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Trace ArrayList removals, compare linked lists and arrays, and explain how hash codes affect sets and maps.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-collections-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="10 Java Collections Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Trace ArrayList removals, compare linked lists and arrays, and explain how hash codes affect sets and maps.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-collections-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"10 Java Collections Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-collections-interview-questions.html","description":"Trace ArrayList removals, compare linked lists and arrays, and explain how hash codes affect sets and maps.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java Collections"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>10 Java Collections Interview Questions and Answers</h1><p>Trace ArrayList removals, compare linked lists and arrays, and explain how hash codes affect sets and maps.</p><a class="primary" href="./?topic=Collections">Practice Java Collections →</a>
+<article class="card" id="question-1">
+<h2>1. What is the output of the following Java code?</h2>
+<pre><code>List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;();
+numbers.add(1);
+numbers.add(2);
+numbers.add(3);
+numbers.remove(1);
+System.out.println(numbers);</code></pre>
+<details><summary>Show answer</summary><strong>[1, 3]</strong><p>The literal 1 is an int. remove(int) deletes the element at index 1, which is 2. To remove the value 1, pass Integer.valueOf(1).</p></details></article>
+<article class="card" id="question-2">
+<h2>2. A custom list has 3 items and an array of length 10. What should size() return?</h2>
+
+<details><summary>Show answer</summary><strong>3</strong><p>Size counts occupied positions. Capacity tells you when the backing array needs to grow.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. Why clear the last used array slot after shifting elements left on removal?</h2>
+
+<details><summary>Show answer</summary><strong>Release a potentially obsolete reference</strong><p>The backing array stays reachable. An unused slot can otherwise keep a removed object alive.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. What is the amortized cost of appending to a dynamic array that doubles when full?</h2>
+
+<details><summary>Show answer</summary><strong>O(1)</strong><p>One resize copies n items, but copies over successive doublings form a geometric series with linear total cost for n appends.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. A singly linked list stores only its head. How expensive is appending at the tail?</h2>
+
+<details><summary>Show answer</summary><strong>O(n)</strong><p>You must walk to the last node. A maintained tail reference makes the append constant time.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Which collection keeps only distinct student names in first attendance order?</h2>
+
+<details><summary>Show answer</summary><strong>LinkedHashSet</strong><p>A linked hash set combines uniqueness with insertion order. A tree sorts and a regular hash set gives no ordering guarantee.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. Which operation increments a student's attendance count, starting at one for a new key?</h2>
+
+<details><summary>Show answer</summary><strong>counts.merge(name, 1, Integer::sum)</strong><p>merge inserts the initial value for an absent key and combines old and incoming values for an existing key.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. Ana joins the cinema waiting queue before Sam. What should a FIFO poll do?</h2>
+
+<details><summary>Show answer</summary><strong>Remove and return Ana</strong><p>First in, first out serves the earliest customer. peek would leave that customer in place.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. A product's mutable price participates in hashCode. What can happen after its price changes inside a HashSet?</h2>
+
+<details><summary>Show answer</summary><strong>contains may fail even for the same reference</strong><p>Lookup uses the new hash while the entry still has its original hash. Use stable equality fields and ensure equal objects have equal hashes.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. Which symptom indicates that a linked list failed to update its tail after deleting its only element?</h2>
+
+<details><summary>Show answer</summary><strong>The head is null but the tail points to the removed node</strong><p>An empty list should have no reachable end nodes. A stale tail can cause later appends to link to a detached chain.</p></details></article><a class="primary" href="./?topic=Collections">Practice Java Collections →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

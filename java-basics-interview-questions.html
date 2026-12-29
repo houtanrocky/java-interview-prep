@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 Java Basics Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Practice loops, integer division, string equality, arrays and the edge cases that come up when tracing Java code.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/java-basics-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="12 Java Basics Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Practice loops, integer division, string equality, arrays and the edge cases that come up when tracing Java code.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/java-basics-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"12 Java Basics Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/java-basics-interview-questions.html","description":"Practice loops, integer division, string equality, arrays and the edge cases that come up when tracing Java code.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"Java Basics"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>12 Java Basics Interview Questions and Answers</h1><p>Practice loops, integer division, string equality, arrays and the edge cases that come up when tracing Java code.</p><a class="primary" href="./?topic=Java%20basics">Practice Java Basics →</a>
+<article class="card" id="question-1">
+<h2>1. How many loop iterations reduce 14 to zero in this loop?</h2>
+<pre><code>while (n &gt; 0) {
+    n = n % 2 == 0 ? n / 2 : n - 1;
+    steps++;
+}</code></pre>
+<details><summary>Show answer</summary><strong>6</strong><p>Trace 14 → 7 → 6 → 3 → 2 → 1 → 0. Each arrow counts once.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. What does this calculator print?</h2>
+<pre><code>double answer = 5 / 2;
+System.out.println(answer);</code></pre>
+<details><summary>Show answer</summary><strong>2.0</strong><p>Both operands are integers, so division truncates before widening to double. Use 5.0 / 2 to preserve the fraction.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. A pattern prints i stars in row i for rows 1 through n. How many stars are printed?</h2>
+
+<details><summary>Show answer</summary><strong>n × (n + 1) / 2</strong><p>Pair the first and last rows. Each pair totals n + 1 stars, giving quadratic output size.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. How should the library compare two non-null book titles by exact content?</h2>
+
+<details><summary>Show answer</summary><strong>title.equals(input)</strong><p>equals compares the characters. Two distinct String objects can have the same content and different references.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. Which expression flips a binary pixel p between 0 and 1?</h2>
+
+<details><summary>Show answer</summary><strong>1 - p</strong><p>Subtraction maps 0 to 1 and 1 to 0. Bitwise complement would flip every bit of an int.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Parallel arrays store item names and prices. What must a sort by price preserve?</h2>
+
+<details><summary>Show answer</summary><strong>Each name moves with its price</strong><p>The index links the two arrays. A single Item object per row keeps these values together during sorting.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. In a five-row, two-seat Java array, which cell represents row 5, seat 2?</h2>
+
+<details><summary>Show answer</summary><strong>seats[4][1]</strong><p>Subtract one from each human-facing coordinate after checking its range.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. Which guard permits a positive withdrawal up to and including the entire balance?</h2>
+
+<details><summary>Show answer</summary><strong>amount &gt; 0 &amp;&amp; amount &lt;= balance</strong><p>Checking only the upper bound lets a negative withdrawal increase the balance. Validate before mutating it.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. On an n × n board, which column lies on the opposite diagonal for zero-based row r?</h2>
+
+<details><summary>Show answer</summary><strong>n - 1 - r</strong><p>The opposite diagonal runs from column n − 1 to 0. Its two indices always sum to n − 1.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. After one valid move on an n × n board, how much work checks for a new full-line win without cached counters?</h2>
+
+<details><summary>Show answer</summary><strong>O(n)</strong><p>Only the affected row, column and at most two diagonals can have changed. Each contains n cells.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. Which salary does the original array contain at index 0 after this code?</h2>
+<pre><code>int[] salaries = {1000, 900};
+int[] copy = salaries;
+copy[0] += 100;</code></pre>
+<details><summary>Show answer</summary><strong>1100</strong><p>Both variables refer to the same array. Mutations through one reference are visible through the other. Use clone() for a separate primitive array.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. When should the board game switch the current player?</h2>
+
+<details><summary>Show answer</summary><strong>After a valid move if play continues</strong><p>An invalid choice does not consume the turn. Only update the player after accepting a move and checking for game over.</p></details></article><a class="primary" href="./?topic=Java%20basics">Practice Java Basics →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="jpa-hibernate-interview-questions.html">JPA and Hibernate <span>16 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>

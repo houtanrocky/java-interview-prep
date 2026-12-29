@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 JPA and Hibernate Interview Questions and Answers | JavaPrep</title>
+<meta name="description" content="Explore entity lifecycle changes, dirty checking, association ownership, cascading and lazy loading in Hibernate.">
+<link rel="canonical" href="https://houtanrocky.github.io/java-interview-prep/jpa-hibernate-interview-questions.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#5551e8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JavaPrep">
+<meta property="og:title" content="16 JPA and Hibernate Interview Questions and Answers | JavaPrep">
+<meta property="og:description" content="Explore entity lifecycle changes, dirty checking, association ownership, cascading and lazy loading in Hibernate.">
+<meta property="og:url" content="https://houtanrocky.github.io/java-interview-prep/jpa-hibernate-interview-questions.html">
+<meta property="og:image" content="https://houtanrocky.github.io/java-interview-prep/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JavaPrep Java interview practice quiz">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","name":"16 JPA and Hibernate Interview Questions and Answers | JavaPrep","url":"https://houtanrocky.github.io/java-interview-prep/jpa-hibernate-interview-questions.html","description":"Explore entity lifecycle changes, dirty checking, association ownership, cascading and lazy loading in Hibernate.","inLanguage":"en","@type":"LearningResource","learningResourceType":"Study guide","isAccessibleForFree":true,"teaches":"JPA and Hibernate"}</script>
+</head><body><main class="guide"><a href="./">← JavaPrep · All topics</a>
+<h1>16 JPA and Hibernate Interview Questions and Answers</h1><p>Explore entity lifecycle changes, dirty checking, association ownership, cascading and lazy loading in Hibernate.</p><a class="primary" href="./?topic=JPA%20%26%20Hibernate">Practice JPA and Hibernate →</a>
+<article class="card" id="question-1">
+<h2>1. Which JPA object manages entity instances in a persistence context?</h2>
+
+<details><summary>Show answer</summary><strong>EntityManager</strong><p>EntityManager provides persist, find, merge and remove and tracks managed objects.</p></details></article>
+<article class="card" id="question-2">
+<h2>2. Which mapping stores the readable name IN_STOCK in the database?</h2>
+
+<details><summary>Show answer</summary><strong>@Enumerated(EnumType.STRING)</strong><p>STRING stores the enum name. Ordinals depend on declaration order and can change when constants move.</p></details></article>
+<article class="card" id="question-3">
+<h2>3. A managed Book changes inside a transaction. What normally writes the new title at commit?</h2>
+
+<details><summary>Show answer</summary><strong>Dirty checking during flush</strong><p>Hibernate detects changed managed state and synchronizes it at flush. A detached object is outside this tracking.</p></details></article>
+<article class="card" id="question-4">
+<h2>4. Which reference should you continue editing after merging a detached Book?</h2>
+
+<details><summary>Show answer</summary><strong>The value returned by merge</strong><p>merge copies the state into a managed instance and returns it. The detached argument remains detached.</p></details></article>
+<article class="card" id="question-5">
+<h2>5. What does mappedBy = &quot;publisher&quot; mean on Publisher.books?</h2>
+
+<details><summary>Show answer</summary><strong>The Book.publisher field owns the relationship</strong><p>mappedBy names the owning Java attribute. Update the owning side to persist the foreign key and synchronize both sides in memory.</p></details></article>
+<article class="card" id="question-6">
+<h2>6. Authors write multiple books and each book has multiple authors. Which mapping fits?</h2>
+
+<details><summary>Show answer</summary><strong>ManyToMany</strong><p>Both ends are plural. A join table stores author and book ID pairs.</p></details></article>
+<article class="card" id="question-7">
+<h2>7. What is the first step of a red-green-refactor TDD cycle?</h2>
+
+<details><summary>Show answer</summary><strong>Write a test that fails for the missing behavior</strong><p>Verify the expected failure, write enough code to pass and then improve the design with the test running.</p></details></article>
+<article class="card" id="question-8">
+<h2>8. Which JUnit 5 setup runs before each parameterized test invocation?</h2>
+
+<details><summary>Show answer</summary><strong>@BeforeEach</strong><p>Each input row is a separate invocation. BeforeEach prepares fresh state while CsvSource supplies arguments.</p></details></article>
+<article class="card" id="question-9">
+<h2>9. Which mapping gives a publisher address value semantics inside Book without its own ID?</h2>
+
+<details><summary>Show answer</summary><strong>@Embeddable and @Embedded</strong><p>An embedded value belongs to the owner and can map its fields to columns in the owner's table.</p></details></article>
+<article class="card" id="question-10">
+<h2>10. What usually avoids a LazyInitializationException when displaying a closed session's book authors?</h2>
+
+<details><summary>Show answer</summary><strong>Fetch the needed authors with JOIN FETCH inside the transaction</strong><p>Uninitialized associations need an active context. Fetching the required graph in the query also helps avoid one query per book.</p></details></article>
+<article class="card" id="question-11">
+<h2>11. What does CascadeType.PERSIST on Category.books propagate?</h2>
+
+<details><summary>Show answer</summary><strong>Persisting the category to its new books</strong><p>Cascade selects which lifecycle operations travel to related entities. Fetch timing and orphan removal are separate settings.</p></details></article>
+<article class="card" id="question-12">
+<h2>12. Which persistence component is appropriate to share across request threads?</h2>
+
+<details><summary>Show answer</summary><strong>EntityManagerFactory</strong><p>The factory is expensive and thread-safe. Each unit of work should have an appropriately scoped persistence context.</p></details></article>
+<article class="card" id="question-13">
+<h2>13. Which JPQL query selects Movie entities by title?</h2>
+
+<details><summary>Show answer</summary><strong>SELECT m FROM Movie m WHERE m.title = :title</strong><p>JPQL addresses entity names and Java properties. Named parameters can be bound when executing a named or dynamic query.</p></details></article>
+<article class="card" id="question-14">
+<h2>14. How can BaseModel supply fields without a table while Content remains a polymorphic query root?</h2>
+
+<details><summary>Show answer</summary><strong>Use @MappedSuperclass on BaseModel and @Entity on Content</strong><p>Mapped superclasses contribute mappings but cannot be queried as entities. An entity root can use SINGLE_TABLE for one table with nullable subtype columns.</p></details></article>
+<article class="card" id="question-15">
+<h2>15. What does orphanRemoval = true do when a managed parent removes a privately owned child from its one-to-many collection?</h2>
+
+<details><summary>Show answer</summary><strong>Schedules removal of the orphan at flush</strong><p>Orphan removal applies to breaking the parent-child association. CascadeType.REMOVE alone propagates deletion of the parent.</p></details></article>
+<article class="card" id="question-16">
+<h2>16. An existing managed book is changed and detached before any flush. No merge occurs. What happens to that pending edit?</h2>
+
+<details><summary>Show answer</summary><strong>It is no longer tracked for synchronization</strong><p>Detach stops tracking this instance. To guarantee a change reaches the database, flush before detaching or merge the new state into a managed instance.</p></details></article><a class="primary" href="./?topic=JPA%20%26%20Hibernate">Practice JPA and Hibernate →</a><h2>More Java interview questions</h2><div class="topics"><a class="card" href="java-collections-interview-questions.html">Java Collections <span>10 →</span></a><a class="card" href="java-basics-interview-questions.html">Java Basics <span>12 →</span></a><a class="card" href="java-oop-interview-questions.html">Java OOP <span>11 →</span></a><a class="card" href="sql-jdbc-interview-questions.html">SQL and JDBC <span>14 →</span></a><a class="card" href="java-streams-lambdas-interview-questions.html">Java Streams and Lambdas <span>9 →</span></a><a class="card" href="java-design-patterns-interview-questions.html">Java Design Patterns <span>15 →</span></a><a class="card" href="java-concurrency-interview-questions.html">Java Concurrency <span>6 →</span></a><a class="card" href="java-servlets-interview-questions.html">Java Servlets and Web <span>20 →</span></a><a class="card" href="spring-boot-rest-interview-questions.html">Spring Boot and REST <span>15 →</span></a></div></main></body></html>
